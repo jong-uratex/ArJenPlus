@@ -1,0 +1,20 @@
+<?php
+/**
+ * Optional Hostinger Shared Premium MySQL configuration.
+ * Rename or copy this file to `config.local.php` inside `public_html/api/`
+ * and fill in your Hostinger hPanel MySQL credentials.
+ *
+ * If `DB_NAME` / `DB_USER` are omitted, ArJen Plus automatically uses
+ * a protected local SQLite database inside `api/data/`.
+ */
+return [
+    'DB_HOST' => '127.0.0.1',
+    'DB_PORT' => '3306',
+    'DB_NAME' => '',
+    'DB_USER' => '',
+    'DB_PASS' => '',
+
+    // Optional: set a custom 32+ character secret for signing auth tokens & encrypting TOTP secrets
+    'AUTH_SESSION_SECRET' => '',
+    'TOTP_ENCRYPTION_KEY' => '',
+];

@@ -1,0 +1,8 @@
+{
+  "name": "ArJen Plus",
+  "description": "An open productivity hub for anyone featuring Digital Business Cards, a QR Code Generator, an Open-Source URL Shortener, and an Email Signature Generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

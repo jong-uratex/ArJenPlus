@@ -1,0 +1,38 @@
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# Pass Authorization header through Apache / LiteSpeed CGI / FastCGI (Hostinger Shared)
+<IfModule mod_setenvif.c>
+  SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Block access to hidden config files, local SQLite databases, and PHP includes
+<FilesMatch "(\.env|\.htaccess|\.htpasswd|\.sqlite(-wal|-shm)?|config\.local\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Route all /api/* requests to PHP front controller without rewrite loop
+RewriteCond %{REQUEST_URI} !/api/index\.php$ [NC]
+RewriteRule ^api/?$ api/index.php [QSA,L]
+
+RewriteCond %{REQUEST_URI} !/api/index\.php$ [NC]
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# Serve existing static files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback SPA routes (e.g. /r/<slug>, /?card=<slug>) to index.html
+RewriteRule ^ index.html [L]
